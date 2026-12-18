@@ -296,7 +296,7 @@ O M1 foi dividido em três partes: **M1a** (armazenamento local: servidor local 
 
 **Decisões**
 - **O yt-dlp vem do pip, não como `.exe`**: o worker o usa como biblioteca e atualizá-lo é um `pip install -U` na abertura. Não há binário separado do yt-dlp no pacote.
-- **O ffmpeg está fixado numa versão datada da BtbN.** A BtbN apaga versões antigas depois de um tempo: se a URL parar de funcionar, o `manifest.json` recebe uma URL e um SHA-256 mais novos (o teste confere só o formato, não a rede). A alternativa é hospedarmos esse arquivo.
+- **O ffmpeg está fixado numa versão datada da BtbN.** A BtbN guarda as últimas 14 versões diárias e a última de cada mês por dois anos, então fixe uma de fim de mês: se a URL parar de funcionar, o `manifest.json` recebe uma URL e um SHA-256 mais novos (o teste confere só o formato, não a rede). A alternativa é hospedarmos esse arquivo.
 - Os pacotes do pip são fixados por versão, não por hash; travar com hashes pode vir com o instalador (M4).
 - As placas Blackwell (RTX 50) usam a CPU até o motor passar para um torch/CUDA mais novo.
 

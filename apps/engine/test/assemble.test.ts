@@ -222,10 +222,10 @@ test('the real manifest: every system has Python, ffmpeg and deno with an https 
   assert.equal(raw.torch.version, '2.5.1'); // Demucs 4.0.1 breaks with others
 });
 
-test('the resolved manifest: Windows keeps the same hash as before (an engine already assembled is not redone), and a system without an engine is refused', async () => {
+test('the resolved manifest: the Windows hash does not change by accident (it would redo an engine already assembled), and a system without an engine is refused', async () => {
   const windows = await loadManifest(undefined, 'win32-x64');
   assert.equal(windows.platform, 'win32-x64');
-  assert.equal(manifestHash(windows), '28529b9dc9631f40'); // the hash of the engine assembled before F26
+  assert.equal(manifestHash(windows), 'ff41cd88aae53c43'); // changed on purpose in 2026-12: BtbN deleted the pinned ffmpeg. An older engine is redone only when its owner switches the graphics card
   const linux = await loadManifest(undefined, 'linux-x64');
   assert.equal(linux.platform, 'linux-x64');
   assert.notEqual(manifestHash(linux), manifestHash(windows));
