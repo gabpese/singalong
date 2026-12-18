@@ -60,7 +60,7 @@ Por que essa e não "sala de estar aconchegante" genérica: aconchego sozinho vi
 - Português do Brasil, informal, frases curtas, verbo no começo. Fale como quem convida para a sala, não como um manual.
 - Sem exclamação em série, sem "Oops!", sem "Aplausos para você". O humor é pequeno e específico à situação.
 - Vocabulário próprio: **sala, vez, fila, palco, roda** e **Jukebox**. O Jukebox é o lugar onde ficam as músicas já processadas, e esse é o nome dele em todo o app (hoje a tela diz "Músicas já processadas"; passa a dizer Jukebox). Evitar: jogador, partida, sessão, plataforma, processamento, biblioteca.
-- Nada de preço: sem "grátis", "sem assinatura", "sem anúncio", "custo zero" em nenhum texto do app ou da Home.
+- Nada de preço: sem "grátis", "sem assinatura", "sem anúncio", "custo zero" em nenhum texto do app ou da Home. A única exceção é a página de apoio (seção 8).
 - Antes e depois:
   - "Aguardando cantores…" → mantém. É curto e certo.
   - "Isolando a banda…" → mantém. É a melhor linha do app, e mostra o tom: técnica explicada como cena.
@@ -95,6 +95,7 @@ Por que essa e não "sala de estar aconchegante" genérica: aconchego sozinho vi
 | Para quem é | Amigos, família, bares e eventos. Mesmo em bar ou evento, quem usa são amigos e família, então o tom é o mesmo |
 | Humor na voz | Pouco |
 | Falar de preço (grátis, sem assinatura) | Não. A marca não comenta valores |
+| Pedir apoio (2026-12-18) | Só numa página própria, `/support.html`, que diz que é voluntário e não cita valores. A Home tem um link discreto para ela no fim; a sala, a TV e o palco nunca pedem |
 | Nome | Singalong |
 | Idiomas da marca | Português; inglês e espanhol seguem a tradução da interface |
 | Ícone | Vinil (saudosismo), agora com um microfone junto, para lembrar karaokê |

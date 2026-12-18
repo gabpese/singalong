@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from '@playwright/test';
+import { PIX_CODE, SPONSORS_URL } from '../src/lib/support.ts';
 import { createRoom } from './helpers.ts';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -48,6 +49,34 @@ test('a code that does not exist shows the error and stays on the landing page',
   await page.getByLabel('Código da sala').fill('ZZZZ');
   await page.getByRole('button', { name: 'Entrar' }).click();
   await expect(page.getByRole('status')).toContainText('Não achei a sala ZZZZ');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the support page shows each way to support that is set, and the landing page links to it only when there is one', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Criar uma festa' })).toBeVisible();
+  const link = page.getByRole('link', { name: 'Apoiar o projeto' });
+  await expect(link).toHaveCount(PIX_CODE || SPONSORS_URL ? 1 : 0);
+  if (PIX_CODE || SPONSORS_URL) await link.click();
+  else await page.goto('/support.html');
+  await expect(page).toHaveURL(/\/support\.html$/);
+  await expect(page.getByRole('heading', { name: 'Apoie o Singalong', level: 1 })).toBeVisible();
+
+  const copy = page.getByRole('button', { name: 'Copiar código Pix' });
+  await expect(copy).toHaveCount(PIX_CODE ? 1 : 0);
+  if (PIX_CODE) {
+    await expect(page.getByRole('img', { name: /QR Code do Pix/ }).locator('svg')).toBeVisible();
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await copy.click();
+    await expect(page.getByRole('status')).toHaveText('Código copiado. Cole no app do seu banco.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(PIX_CODE);
+  }
+
+  const sponsors = page.getByRole('link', { name: 'Apoiar pelo GitHub' });
+  await expect(sponsors).toHaveCount(SPONSORS_URL ? 1 : 0);
+  if (SPONSORS_URL) await expect(sponsors).toHaveAttribute('href', SPONSORS_URL);
+
+  await page.getByRole('link', { name: 'Voltar ao início' }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 

@@ -58,7 +58,7 @@ Why this and not a generic "cozy living room": coziness alone becomes the defaul
 - Brazilian Portuguese, informal, short sentences, verb first. Speak like someone inviting people into the room, not like a manual.
 - No strings of exclamation marks, no "Oops!", no "Applause for you". Humor is small and specific to the moment.
 - Own vocabulary: **sala, vez, fila, palco, roda** (room, turn, queue, stage, circle) and **Jukebox**. The Jukebox is where the prepared songs live, and that is its name throughout the app (the screen used to say "Músicas já processadas"; it now says Jukebox). Avoid: player, match, session, platform, processing, library.
-- No price: never "free", "no subscription", "no ads" or "zero cost" in any text in the app or on the Home page.
+- No price: never "free", "no subscription", "no ads" or "zero cost" in any text in the app or on the Home page. The one exception is the support page (section 8).
 - Before and after:
   - "Aguardando cantores…" (Waiting for singers…) → keep. Short and right.
   - "Isolando a banda…" (Isolating the band…) → keep. The best line in the app, and it shows the tone: technique told as a scene.
@@ -93,6 +93,7 @@ Why this and not a generic "cozy living room": coziness alone becomes the defaul
 | Who it is for | Friends, family, bars and events. Even in a bar or an event, the users are friends and family, so the tone is the same |
 | Humor in the voice | A little |
 | Mention price (free, no subscription) | No. The brand does not talk about money |
+| Ask for support (2026-12-18) | Only on its own page, `/support.html`, which says it is voluntary and names no amount. The Home page has one quiet link to it at the end; the Room, the TV and the Stage never ask |
 | Name | Singalong |
 | Brand languages | Portuguese; English and Spanish follow the interface translation |
 | Icon | Vinyl (nostalgia), now with a microphone, to say karaoke |

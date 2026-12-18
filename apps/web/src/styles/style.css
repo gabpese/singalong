@@ -132,6 +132,14 @@ input[type=range] { accent-color: var(--accent); }
 .home .download-row { display: flex; align-items: center; gap: var(--ds-s2); }
 .home .download-row .button { flex: 1 1 auto; }
 .home .download-others { margin: var(--ds-s2) 0 0; color: var(--dim); font-size: .9rem; font-weight: 600; }
+/* the support page: the home page's hero with the text in place of the logo, and a card for each way to support */
+.support-back { margin-right: auto; }
+.support-text { display: grid; justify-items: start; gap: var(--ds-s4); }
+.support-text h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.support-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--ds-s4); align-items: start; }
+.support-ways .mode-card h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.support-ways .qr { width: min(100%, 240px); }
+.support-ways a.button { min-height: 56px; font-size: 1.1rem; }
 /* the tip beside the button: opens on hover, focus or a tap */
 .info-tip { position: relative; flex: 0 0 auto; }
 .info-tip-btn { width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; font-weight: 700; font-style: italic; font-family: Georgia, serif; line-height: 1; color: var(--dim); }
