@@ -16,6 +16,12 @@ test('the landing page', async ({ page }) => {
   expect(await violations(page)).toEqual([]);
 });
 
+test('the support page', async ({ page }) => {
+  await page.goto('/support.html');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+});
+
 test('the Room: the tabs, the Queue and adding a song', async ({ page, request }) => {
   const room = await createRoom(request);
   await addToQueue(request, room.code, SONGS.alpha, { client: BIA, name: 'Bia' });

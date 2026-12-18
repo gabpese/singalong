@@ -4,6 +4,7 @@ import { type FormEvent, useEffect, useState } from 'react';
 import { t } from '../i18n/index.ts';
 import { api, setHostToken } from '../lib/identity.ts';
 import { detectSystem } from '../lib/platform.ts';
+import { PIX_CODE, SPONSORS_URL } from '../lib/support.ts';
 import type { ApiError, CreatedRoom, Download, PublicConfig } from '../lib/types.ts';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
 import { Logo } from '../ui/Logo';
@@ -184,6 +185,12 @@ export function Landing() {
       <p className={`hint${message ? ' error' : ''}`} role="status">
         {message}
       </p>
+
+      {(PIX_CODE || SPONSORS_URL) && (
+        <footer>
+          <a href="support.html">{t('support.link')}</a>
+        </footer>
+      )}
     </div>
   );
 }
