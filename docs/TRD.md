@@ -296,7 +296,7 @@ M1 was split into three parts: **M1a** (local storage: the local media server an
 
 **Decisions**
 - **yt-dlp comes from pip, not as an `.exe`**: the worker imports it as a library and updating it is a `pip install -U` at start. No separate yt-dlp binary in the pack.
-- **ffmpeg is pinned to a dated BtbN build.** BtbN removes old builds after a while: if the URL stops working, `manifest.json` takes a newer URL and SHA-256 (the test only checks the format, not the network). The alternative is to host that one file ourselves.
+- **ffmpeg is pinned to a dated BtbN build.** BtbN keeps the last 14 daily builds and the last one of each month for two years, so pin a month-end build: if the URL stops working, `manifest.json` takes a newer URL and SHA-256 (the test only checks the format, not the network). The alternative is to host that one file ourselves.
 - pip packages are pinned by version, not by hash; signing the lock file with hashes can come with the installer (M4).
 - The Blackwell cards (RTX 50) use the CPU until the engine moves to a newer torch/CUDA.
 
